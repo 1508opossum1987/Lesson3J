@@ -437,6 +437,58 @@ public class Main {
         //количество предложений
         //среднюю длину слова
         //самое длинное слово
+
+        Scanner console = new Scanner(System.in);
+
+        System.out.println("Введите текст: ");
+        String text = console.nextLine();
+
+        int words=0;
+        int sentences=0;
+        double length=0.0;
+        String longestWord="";
+
+        for (int i = 0; i < text.length(); i++) {
+            char c = text.charAt(i);
+            if (c == '.' || c == '?' || c == '!') {
+                sentences++;
+            }
+        }
+
+        String currentWord = "";
+        for (int i = 0; i < text.length(); i++) {
+            char c = text.charAt(i);
+
+            if (Character.isLetterOrDigit(c)) {
+                currentWord += c;
+            } else {
+                if (!currentWord.isEmpty()) {
+                    words++;
+                    length += currentWord.length();
+
+                    if (currentWord.length() > longestWord.length()) {
+                        longestWord = currentWord;
+                    }
+                    currentWord = "";
+                }
+            }
+        }
+
+        if (!currentWord.isEmpty()) {
+            words++;
+            length += currentWord.length();
+            if (currentWord.length() > longestWord.length()) {
+                longestWord = currentWord;
+            }
+        }
+
+        double averageLength = words > 0 ? length / words : 0.0;
+
+        System.out.println("Количество слов: " + words);
+        System.out.println("Количество предложений: " + sentences);
+        System.out.println("Средняя длина слова: " + averageLength);
+        System.out.println("Самое длинное слово: " + longestWord);
+
     }
 
 
